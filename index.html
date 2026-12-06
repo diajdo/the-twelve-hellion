@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio — The Twelve Hellions</title>
+<style>
+  :root{
+    --bg:#050506;
+    --neon:#ff1f3d;
+    --neon-soft:rgba(255,31,61,.55);
+    --neon-faint:rgba(255,31,61,.18);
+    --text:#ffffff;
+    --muted:#b0b0bc;
+    --radius:26px;
+  }
+  
+  *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+  
+  body{
+    background:
+      radial-gradient(1000px 600px at 50% -10%, rgba(255,31,61,.18), transparent 75%),
+      radial-gradient(800px 500px at 100% 100%, rgba(255,255,255,.05), transparent 75%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 18px;overflow-x:hidden;
+  }
+
+  /* --- FONDO CON EL LOGO DIFUMINADO --- */
+  .bg-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150vmax;
+    height: 150vmax;
+    background-image: url('logo.jpg');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    filter: blur(12px);
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  
+  .neon-box{
+    border:1px solid var(--neon-soft);border-radius:var(--radius);
+    background:linear-gradient(180deg, rgba(255,31,61,.045), rgba(10,10,12,.8));
+    box-shadow:0 0 0 1px rgba(255,31,61,.08), 0 0 22px rgba(255,31,61,.14), inset 0 0 24px rgba(255,31,61,.06);
+    backdrop-filter: blur(4px);
+  }
+  
+  .wrap{max-width:960px;margin:0 auto; position: relative; z-index: 1;}
+
+  /* --- CABECERA Y MENÚ --- */
+  header{
+    position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,5,6,.85);
+    border-bottom:1px solid var(--neon-faint);margin:0 -18px;padding:12px 18px;
+  }
+  .head-inner{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:12px;align-items:center;}
+  
+  /* Logo Header: The (blanco) Twelve (rojo) Hellions (blanco) - Sin el SVG */
+  .logo-header{
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;letter-spacing:.15em;
+    font-weight:700;text-transform:uppercase;color:var(--text);text-shadow:0 0 12px rgba(255,31,61,.75);
+  }
+  .logo-header span{color:var(--neon)} 
+  
+  nav{
+    display:flex;width:100%;max-width: 500px;gap:6px;justify-content:center;
+  }
+  nav a{
+    flex:1;text-align:center;color:var(--muted);text-decoration:none;font-size:.75rem;letter-spacing:.05em;
+    text-transform:uppercase;padding:8px 5px;border:1px solid var(--neon-faint);border-radius:999px;transition:.25s;
+    white-space: nowrap;
+  }
+  nav a:hover, nav a.active{
+    color:var(--text);border-color:var(--neon-soft);box-shadow:0 0 16px rgba(255,31,61,.3);outline:none;
+    background: rgba(255,31,61,.1);
+  }
+
+  /* --- BANNER SUPERIOR --- */
+  .banner-container {
+    margin: 24px 0;width: 100%;border-radius: var(--radius);overflow: hidden;
+    border: 1px solid var(--neon-soft);box-shadow: 0 0 22px rgba(255,31,61,.2);height: 200px; 
+  }
+  .banner-img { width: 100%;height: 100%;object-fit: cover;display: block; }
+
+  /* --- SECCIÓN PRINCIPAL (HERO) --- */
+  .hero{ margin:20px 0 26px;padding:40px 30px;border-radius:34px; }
+
+  .hero-grid {
+    display: grid;grid-template-columns: 1fr 1fr;gap: 30px;align-items: center;margin-bottom: 30px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-grid { grid-template-columns: 1fr;text-align: center; }
+    .hero-logo-container { margin: 0 auto;max-width: 250px; }
+  }
+
+  .kicker{
+    display:inline-block;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--neon);border:1px solid var(--neon-soft);border-radius:999px;padding:6px 16px;
+    margin-bottom:20px;box-shadow:0 0 18px rgba(255,31,61,.22);
+  }
+  
+  .hero h1{
+    font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;letter-spacing:.02em;
+    text-transform:uppercase;margin-bottom:16px;
+    color: var(--text);
+    text-shadow:0 0 20px rgba(255,255,255,.15);
+  }
+  .hero h1 em{
+    color:var(--neon);
+    font-style:normal;
+    text-shadow:0 0 20px rgba(255,31,61,.45);
+  }
+  
+  .main-logo{width:100%;height:auto;display:block;mix-blend-mode:screen;}
+
+  .hero-bottom-text {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 24px;text-align: center;
+  }
+  .hero-bottom-text p {
+    color:var(--muted);max-width:750px;margin:0 auto 24px;font-size:.95rem;line-height: 1.7;
+  }
+
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:999px;border:1px solid var(--neon);
+    color:var(--text);text-decoration:none;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;transition:.25s;box-shadow:0 0 22px rgba(255,31,61,.28), inset 0 0 18px rgba(255,31,61,.12);
+  }
+  .btn:hover,.btn:focus{background:rgba(255,31,61,.12);box-shadow:0 0 34px rgba(255,31,61,.5);outline:none;}
+
+  footer{
+    margin-top:70px;padding:26px 0 40px;border-top:1px solid var(--neon-faint);text-align:center;
+    color:rgba(176,176,188,.7);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;position: relative; z-index: 1;
+  }
+  footer .dot{color:var(--neon)}
+</style>
+</head>
+<body>
+
+<div class="bg-logo"></div>
+
+<header>
+  <div class="head-inner">
+    <!-- Cabecera limpia sin el SVG -->
+    <div class="logo-header">
+      <div>The <span>Twelve</span> Hellions</div>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Inicio</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="estudio.html">Estudio</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner-container">
+    <img src="banner.jpg" alt="Banner The Twelve Hellions" class="banner-img">
+  </div>
+
+  <section class="hero neon-box">
+    
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="kicker">Estudio independiente</span>
+        <h1>Doce demonios.<br><em>Un infierno de ideas.</em></h1>
+      </div>
+      
+      <div class="hero-logo-container">
+        <img src="logo.jpg" alt="The Twelve Hellions Logo" class="main-logo">
+      </div>
+    </div>
+
+    <div class="hero-bottom-text">
+      <p>The 12 Hellions es un equipo de desarrollo formado por miembros de distintas partes del mundo. Creamos juegos para móvil y PC, con especial enfoque en historias en 2D y 2.5D y una clara tendencia hacia los demonios. Conócenos y sigue nuestros proyectos.</p>
+      <a class="btn" href="proyectos.html">Ver proyectos</a>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">The Twelve Hellions <span class="dot">•</span> <span id="year"></span></div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
